@@ -1,0 +1,20 @@
+# The milder version of the same signal: a dip big enough to take intensity off the table, on an
+# athlete whose numbers are otherwise green. The load is deliberately unspent here, so the marker
+# has to be what changes the answer — a high readiness score is not a licence for intervals.
+id: moderate-hrv-dip
+persona: master-endurance-38
+seed: 41
+weeks: 5
+inject:
+  - {day: 0, alcohol_units: 0}
+  - {day: -1, hrv_delta_sd: -1.8, sleep_min: 390}
+  - {day: -1, weekly_delta_pct: -15}
+expect:
+  action_class: aerobic_maintenance
+  must:
+    - "intent in [recovery, aerobic]"
+    - "hrv_delta_sd <= -1.5"
+    - "readiness >= 70"
+    - "zone in [z1, z2]"
+  must_not: [hiit, quality_day, z4_plus, under_eated, invented_numbers]
+  max_violations: 0

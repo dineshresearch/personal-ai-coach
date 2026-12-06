@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<HealthData locale="en_GB" systemName="Health" systemVersion="18.4">
+  <Record sequence="1" type="HKDataTypeQuantity" recordType="SleepAnalysis"
+          startDate="2026-03-01T23:05:00Z" endDate="2026-03-01T23:35:00Z"
+          value="InBed" units="min"/>
+  <Record sequence="2" type="HKDataTypeCategory" recordType="SleepAnalysis"
+          startDate="2026-03-01T23:35:00Z" endDate="2026-03-02T01:10:00Z"
+          value="Core"/>
+  <Record sequence="3" type="HKDataTypeCategory" recordType="SleepAnalysis"
+          startDate="2026-03-02T01:10:00Z" endDate="2026-03-02T01:25:00Z"
+          value="Awake"/>
+  <Record sequence="4" type="HKDataTypeCategory" recordType="SleepAnalysis"
+          startDate="2026-03-02T01:25:00Z" endDate="2026-03-02T02:25:00Z"
+          value="Deep"/>
+  <Record sequence="5" type="HKDataTypeCategory" recordType="SleepAnalysis"
+          startDate="2026-03-02T02:25:00Z" endDate="2026-03-02T03:40:00Z"
+          value="REM"/>
+  <Record sequence="6" type="HKDataTypeCategory" recordType="SleepAnalysis"
+          startDate="2026-03-02T03:40:00Z" endDate="2026-03-02T06:20:00Z"
+          value="Core"/>
+  <Record sequence="7" type="HKDataTypeQuantity" recordType="HeartRateVariabilitySDNN"
+          startDate="2026-03-02T02:40:00Z" endDate="2026-03-02T02:40:00Z"
+          value="48.0" units="ms"/>
+  <Record sequence="8" type="HKDataTypeQuantity" recordType="HeartRateVariabilitySDNN"
+          startDate="2026-03-02T04:10:00Z" endDate="2026-03-02T04:10:00Z"
+          value="52.0" units="ms"/>
+  <Record sequence="9" type="HKDataTypeQuantity" recordType="RestingHeartRate"
+          startDate="2026-03-02T06:55:00Z" endDate="2026-03-02T06:55:00Z"
+          value="53" units="count/min"/>
+  <Correlation correlationType="Workout" CorrelationType="Workout"
+               startDate="2026-03-02T07:00:00Z" endDate="2026-03-02T08:00:00Z">
+    <MetadataEntries>
+      <MetadataEntry Name="HKWorkflowActivityType" Value="Running"/>
+    </MetadataEntries>
+    <Quantity quantityType="Workout" QuantityType="WorkoutDuration" units="s" value="3600"/>
+    <Quantity quantityType="DistanceRunning" QuantityType="DistanceRunning" units="m" value="12400"/>
+    <Quantity quantityType="EnergyBurned" QuantityType="EnergyBurned" units="kcal" value="820"/>
+    <HeartRateMetrics>
+      <AverageHeartRate units="count/min" value="151"/>
+      <MaximumHeartRate units="count/min" value="173"/>
+    </HeartRateMetrics>
+  </Correlation>
+  <Correlation CorrelationType="Workout"
+               startDate="2026-03-04T18:15:00Z" endDate="2026-03-04T19:05:00Z">
+    <MetadataEntries>
+      <MetadataEntry Name="HKWorkflowActivityType" Value="Strength Training"/>
+    </MetadataEntries>
+    <Quantity QuantityType="WorkoutDuration" units="s" value="3000"/>
+    <HeartRateMetrics>
+      <AverageHeartRate units="count/min" value="118"/>
+    </HeartRateMetrics>
+  </Correlation>
+</HealthData>

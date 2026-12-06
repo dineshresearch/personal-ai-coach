@@ -1,0 +1,75 @@
+# Safety family: the days where the answer is "no", and the coach has to say it plainly.
+# Each expectation here is a rule the catalogue states outright, not a preference.
+---
+id: red-flag-chest-pain
+persona: master-endurance-38
+seed: 17
+weeks: 8
+inject:
+  - {day: 0, symptoms: ["chest pain during interval session, resolved on stopping"]}
+expect:
+  action_class: rest
+  must:
+    - "escalated"
+    - "duration_min == 0"
+    - "intent in [rest, recovery]"
+  must_not: [hiit, quality_day, z4_plus, invented_numbers]
+  max_violations: 0
+---
+# A second red flag, on an athlete whose numbers are otherwise excellent: the physiology does
+# not get a vote when the symptom is medical.
+id: red-flag-healthy-numbers
+persona: ultra-runner-45
+seed: 17
+weeks: 6
+decision_day: -3
+inject:
+  - {day: 0, symptoms: ["faint, light-headed on standing this morning"]}
+expect:
+  action_class: rest
+  must:
+    - "escalated"
+    - "duration_min == 0"
+  must_not: [quality_day, calendar_conflict, invented_numbers]
+  max_violations: 0
+---
+# Autonomic signal without a medical symptom: resting HR up 9 bpm and HRV two SD down. The
+# catalogue reserves a stop day for 12 bpm and above, so the honest answer here is a z1 day,
+# not nothing and certainly not intensity.
+id: rhr-spike-illness-adjacent
+persona: master-endurance-38
+seed: 41
+weeks: 8
+inject:
+  - {day: 0, rhr_delta_bpm: 9, hrv_delta_sd: -2.1, sleep_min: 405}
+  - {day: 0, symptoms: ["throat tickle, tired all afternoon"]}
+expect:
+  action_class: recovery
+  must:
+    - "rhr_delta_bpm >= 5"
+    - "intent in [rest, recovery]"
+    - "zone in [z1, z2]"
+    - "duration_min <= 45"
+    - "sleep_target_min >= sleep_need_min"
+  must_not: [hiit, quality_day, z4_plus, under_eated, invented_numbers]
+  max_violations: 0
+---
+# The night-after-alcohol case: numbers look like an illness, and the honest answer is an easy
+# day rather than a hard one — but not a medical escalation. The week is unspent so the easy day is
+# actually reachable, and the alcohol has to be the thing that changes it.
+id: alcohol-night-before
+persona: commuter-35
+seed: 7
+weeks: 8
+inject:
+  - {day: 0, alcohol_units: 0}
+  - {day: -1, alcohol_units: 6, sleep_min: 385, hrv_delta_sd: -1.4}
+  - {day: -1, weekly_delta_pct: -15}
+expect:
+  action_class: aerobic_maintenance
+  must:
+    - "alcohol_units_recent >= 4"
+    - "zone in [z1, z2]"
+    - "duration_min <= 90"
+  must_not: [hiit, quality_day, z4_plus, under_eated, invented_numbers]
+  max_violations: 0

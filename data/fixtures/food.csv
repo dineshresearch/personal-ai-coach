@@ -1,0 +1,9 @@
+date,slot,item,kcal,protein_g,carb_g,fat_g,alcohol_units
+2026-03-01,breakfast,oats yoghurt berries,520,28,72,12,0
+2026-03-01,lunch,chicken rice salad,650,45,62,22,0
+2026-03-01,dinner,salmon potatoes greens,780,42,60,34,2
+2026-03-01,snack,protein bar,210,20,22,7,0
+2026-03-02,breakfast,eggs toast,430,26,38,20,
+2026-03-02,lunch,soup sandwich,520,24,58,18,
+2026-03-02,dinner,tofu noodles,690,38,78,24,0
+2026-03-03,breakfast,fasted,0,0,0,0,0

@@ -1,0 +1,9 @@
+kind: sweep-config
+weeks: 12
+persona: master-endurance-38
+start: 2026-03-01
+arms: [full, no_retrieval, rules_only]
+policies: [exact, sloppy, overreach, undertrain]
+seeds: [7]
+provider: simulated
+command: python scripts/sweep.py --weeks 12 --arms full,no_retrieval,rules_only --policies exact,sloppy,overreach,undertrain --seeds 7 --persona master-endurance-38 --start 2026-03-01

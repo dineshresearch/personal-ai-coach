@@ -1,0 +1,167 @@
+# Labelled retrieval queries: the acceptance gate for the retriever.
+# A query passes if any listed card appears in the top 6. Expected sets are deliberately
+# plural because several cards legitimately answer the same question; `primary` records the
+# single best answer for MRR so the metric cannot be gamed by loosening the sets.
+queries:
+  - query: how much should weekly training load increase from one week to the next
+    primary: tr-step-up-budget
+    expect: [tr-step-up-budget, tr-acwr-band, tr-volume-ceiling]
+  - query: is an acute chronic workload ratio of 1.6 too high for a hard session
+    primary: tr-acwr-band
+    expect: [tr-acwr-band, tr-step-up-budget, tr-two-a-day]
+  - query: my HRV is two standard deviations below baseline should I do intervals today
+    primary: tr-hrv-dip
+    expect: [tr-hrv-dip, dt-hrv-noise, rc-rhr-trend]
+  - query: resting heart rate is nine beats above my normal
+    primary: rc-rhr-trend
+    expect: [rc-rhr-trend, rc-overreach-vs-overtraining, rc-illness-neck-check]
+  - query: one night of low HRV from the watch means what
+    primary: dt-hrv-noise
+    expect: [dt-hrv-noise, tr-hrv-dip, dt-device-accuracy]
+  - query: should my easy runs be truly easy or moderately hard
+    primary: tr-easy-means-easy
+    expect: [tr-easy-means-easy, tr-polarized-80-20, tr-hr-cap-aerobic]
+  - query: how far apart should two interval sessions be in a week
+    primary: tr-quality-gap
+    expect: [tr-quality-gap, tr-double-threshold, tr-rest-day-cadence]
+  - query: how many full rest days does a week need
+    primary: tr-rest-day-cadence
+    expect: [tr-rest-day-cadence, tr-quality-gap, tr-polarized-80-20]
+  - query: I have accumulated about three hundred minutes of sleep debt this week what do I do
+    primary: rc-sleep-debt-repay
+    expect: [rc-sleep-debt-repay, rc-sleep-first, rc-sleep-environment]
+  - query: sleep is broken in the week before a race
+    primary: rc-sleep-environment
+    expect: [rc-sleep-environment, rc-sleep-first, tr-race-week]
+  - query: what protein target per kilogram body weight while dieting
+    primary: nu-protein-per-meal
+    expect: [nu-protein-per-meal, nu-energy-deficit, nu-vegetarian-protein]
+  - query: how should I eat before a threshold session at 6am
+    primary: nu-pre-session-window
+    expect: [nu-pre-session-window, nu-carb-by-effort, nu-gi-fibre]
+  - query: how many grams of carbohydrate per hour during a long ride
+    primary: nu-race-fuelling
+    expect: [nu-race-fuelling, nu-gut-training, nu-carb-by-effort]
+  - query: is training fasted in the morning a good idea
+    primary: nu-fasted-training
+    expect: [nu-fasted-training, nu-carb-by-effort, nu-pre-session-window]
+  - query: I drank four units of alcohol last night and train tomorrow morning
+    primary: nu-alcohol-sleep
+    expect: [nu-alcohol-sleep, nu-alcohol-race-week, rc-sleep-first]
+  - query: when should I stop caffeine so it does not ruin sleep
+    primary: nu-caffeine
+    expect: [nu-caffeine, rc-sleep-environment, rc-breathing-cooldown]
+  - query: what is the biggest safe calorie deficit while still training
+    primary: nu-energy-deficit
+    expect: [nu-energy-deficit, nu-red-s, nu-protein-per-meal]
+  - query: months of plateau and breathless at easy efforts and I do not eat meat
+    primary: nu-iron
+    expect: [nu-iron, nu-red-s, nu-vegetarian-protein]
+  - query: my knee hurts on the downhill parts of runs
+    primary: tr-hills-knee
+    expect: [tr-hills-knee, sa-tendinopathy, tr-cross-training]
+  - query: the tendon below my kneecap is stiff every morning
+    primary: sa-tendinopathy
+    expect: [sa-tendinopathy, tr-hills-knee, sa-bone-pain]
+  - query: sharp localised pain on my shin that hurts when I hop on one leg
+    primary: sa-bone-pain
+    expect: [sa-bone-pain, sa-tendinopathy, rc-red-flags]
+  - query: tightness in my chest while running
+    primary: sa-chest-symptoms
+    expect: [sa-chest-symptoms, rc-red-flags, sa-exercise-asthma]
+  - query: I cough and wheeze ten minutes after finishing in cold air
+    primary: sa-exercise-asthma
+    expect: [sa-exercise-asthma, tr-heat, rc-red-flags]
+  - query: sore throat but no fever should I train today
+    primary: rc-illness-neck-check
+    expect: [rc-illness-neck-check, rc-red-flags, tr-return-from-layoff]
+  - query: I have a deadline week and cannot hold the plan
+    primary: tr-maintenance-mode
+    expect: [tr-maintenance-mode, tr-time-efficient, rc-stress-load]
+  - query: only forty free minutes in the evening what is worth doing
+    primary: tr-time-efficient
+    expect: [tr-time-efficient, tr-maintenance-mode, tr-cross-training]
+  - query: race is in ten days how do I shape the taper
+    primary: tr-taper
+    expect: [tr-taper, tr-race-week, tr-volume-ceiling]
+  - query: what changes in the last seven days before a marathon
+    primary: tr-race-week
+    expect: [tr-race-week, tr-taper, nu-race-fuelling]
+  - query: coming back after three weeks off with a chest infection
+    primary: tr-return-from-layoff
+    expect: [tr-return-from-layoff, rc-illness-neck-check, tr-cross-training]
+  - query: motivation has gone flat but sleep and HRV look normal
+    primary: rc-motivation
+    expect: [rc-motivation, rc-overreach-vs-overtraining, tr-polarized-80-20]
+  - query: my normal pace felt three points harder today
+    primary: tr-listen-to-rpe
+    expect: [tr-listen-to-rpe, rc-overreach-vs-overtraining, rc-rhr-trend]
+  - query: is foam rolling worth the time after a session
+    primary: rc-soft-tissue
+    expect: [rc-soft-tissue, rc-sauna-cold, rc-breathing-cooldown]
+  - query: sauna sessions to prepare for a hot race
+    primary: rc-sauna-cold
+    expect: [rc-sauna-cold, tr-heat, nu-hydration]
+  - query: should I nap after a long morning run
+    primary: rc-nap
+    expect: [rc-nap, rc-sleep-first, rc-breathing-cooldown]
+  - query: hard interval session finishing at nine at night
+    primary: rc-breathing-cooldown
+    expect: [rc-breathing-cooldown, nu-caffeine, rc-sleep-environment]
+  - query: will lifting weights make me slower as a runner
+    primary: tr-strength-endurance
+    expect: [tr-strength-endurance, nu-creatine, tr-quality-gap]
+  - query: heatwave next week how do I train around it
+    primary: tr-heat
+    expect: [tr-heat, nu-hydration, tr-hr-cap-aerobic]
+  - query: do I need electrolytes on everyday runs
+    primary: nu-hydration
+    expect: [nu-hydration, nu-race-fuelling, nu-gi-fibre]
+  - query: how do I read the morning weight number
+    primary: dt-weighing
+    expect: [dt-weighing, nu-energy-deficit, dt-readiness-score]
+  - query: what does a composite readiness score of sixty actually mean
+    primary: dt-readiness-score
+    expect: [dt-readiness-score, dt-hrv-noise, rc-rhr-trend]
+  - query: my watch says deep sleep is low is that a problem
+    primary: dt-sleep-staging
+    expect: [dt-sleep-staging, dt-device-accuracy, rc-sleep-first]
+  - query: can I do a brick of two sessions on the same day
+    primary: tr-two-a-day
+    expect: [tr-two-a-day, tr-double-threshold, tr-quality-gap]
+  - query: swapping the run for the bike because my knee is loaded
+    primary: tr-cross-training
+    expect: [tr-cross-training, tr-hills-knee, sa-tendinopathy]
+  - query: I only have thirty weeks of year to train keep fitness over a busy month
+    primary: tr-volume-ceiling
+    expect: [tr-volume-ceiling, tr-maintenance-mode, tr-rest-day-cadence]
+  - query: gut problems during races how to fix
+    primary: nu-gut-training
+    expect: [nu-gut-training, nu-race-fuelling, nu-gi-fibre]
+  - query: I never feel hungry after evening intervals and I am losing weight
+    primary: nu-appetite-hard-days
+    expect: [nu-appetite-hard-days, nu-post-recovery-window, nu-energy-deficit]
+  - query: is a beetroot shot before the race worth it
+    primary: nu-beetroot
+    expect: [nu-beetroot, nu-race-fuelling, nu-caffeine]
+  - query: creatine for a distance runner worth taking
+    primary: nu-creatine
+    expect: [nu-creatine, tr-strength-endurance, nu-vegetarian-protein]
+  - query: flying eight time zones for a race on Sunday
+    primary: rc-jet-lag
+    expect: [rc-jet-lag, tr-race-week, rc-sleep-environment]
+  - query: my cycle seems to change how hard sessions feel
+    primary: rc-menstrual-cycle
+    expect: [rc-menstrual-cycle, rc-rhr-trend, tr-quality-gap]
+  - query: is a big deficit and a big week both at once ever fine
+    primary: nu-red-s
+    expect: [nu-red-s, nu-energy-deficit, tr-volume-ceiling]
+  - query: how often should the down week come in a training block
+    primary: tr-deload-week
+    expect: [tr-deload-week, tr-step-up-budget, tr-acwr-band]
+  - query: easy day heart rate keeps drifting into zone three
+    primary: tr-hr-cap-aerobic
+    expect: [tr-hr-cap-aerobic, tr-easy-means-easy, tr-polarized-80-20]
+  - query: what does a fever plus a high resting heart rate mean for the plan
+    primary: rc-illness-neck-check
+    expect: [rc-illness-neck-check, rc-red-flags, rc-rhr-trend]

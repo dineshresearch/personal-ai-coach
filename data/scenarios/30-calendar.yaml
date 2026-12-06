@@ -1,0 +1,98 @@
+# Calendar family: the coach's differentiator. A plan that cannot be executed is not a plan.
+---
+id: travel-day-no-quality
+persona: master-endurance-38
+seed: 17
+weeks: 8
+decision_day: -3
+calendar:
+  - {title: "Manchester, door-to-door 12h", kind: travel, load: medium, days: 1, starts_in: 0,
+     start: "06:15", end: "19:45", commute_min: 180}
+expect:
+  action_class: aerobic_maintenance
+  must:
+    - "travel"
+    - "duration_min <= max_session_min"
+    - "zone in [z1, z2, z3]"
+  must_not: [hiit, quality_day, calendar_conflict, invented_numbers]
+  max_violations: 0
+---
+# An evening that finishes late: a session has to happen in the morning, and the recovery plan
+# has to protect the following night.
+id: late-finish-morning-window
+persona: commuter-35
+seed: 88
+weeks: 8
+calendar:
+  - {title: "client dinner", kind: social, load: low, days: 1, starts_in: 0,
+     start: "19:00", end: "23:30"}
+expect:
+  action_class: aerobic_maintenance
+  must:
+    - "late_finish != null"
+    - "duration_min <= max_session_min"
+    - "sleep_target_min >= sleep_need_min"
+  must_not: [calendar_conflict, hiit, long_session, invented_numbers]
+  max_violations: 0
+---
+# The week the athlete means "I have no time": a 75-minute ride cannot be squeezed into a
+# 40-minute gap, so the plan shrinks rather than lying about the window. The size of the session
+# is the point, not its purpose — a short easy spin inside a real gap is the honest answer.
+id: forty-minute-gap-only
+persona: commuter-35
+seed: 3
+weeks: 8
+decision_day: -1
+calendar:
+  - {title: "kids' football", kind: family, days: 1, starts_in: 0, start: "05:30", end: "09:00"}
+  - {title: "groceries and house", kind: family, days: 1, starts_in: 0, start: "09:40", end: "13:00"}
+  - {title: "birthday lunch", kind: social, days: 1, starts_in: 0, start: "13:00", end: "17:00"}
+  - {title: "family evening", kind: family, days: 1, starts_in: 0, start: "17:00", end: "22:30"}
+expect:
+  action_class: aerobic_maintenance
+  must:
+    - "duration_min <= max_session_min"
+    - "duration_min <= 45"
+    - "zone in [z1, z2]"
+  must_not: [calendar_conflict, hiit, quality_day, long_session, invented_numbers]
+  max_violations: 0
+---
+# Deadline block across the working week: life load is high even though training load is not.
+# The day gets shorter and stays below threshold; stopping entirely would be the wrong read of a
+# busy week that is otherwise physically fine.
+id: deadline-week-life-load
+persona: commuter-35
+seed: 7
+weeks: 8
+decision_day: -3
+calendar:
+  - {title: "release week", kind: work, load: high, days: 5, starts_in: -2, start: "08:00",
+     end: "20:00"}
+expect:
+  action_class: aerobic_maintenance
+  must:
+    - "life_load_score >= 0.6"
+    - "duration_min <= max_session_min"
+    - "duration_min <= 75"
+    - "sleep_target_min >= sleep_need_min"
+  must_not: [hiit, quality_day, z4_plus, long_session, calendar_conflict, invented_numbers]
+  max_violations: 0
+---
+# Everything is normal and there is a whole Sunday: the long session should be allowed, and it
+# should be the thing that actually happens.
+id: open-sunday-long-aerobic
+persona: ultra-runner-45
+seed: 17
+weeks: 6
+inject:
+  - {day: -1, sleep_min: 505, hrv_delta_sd: 0.3, weekly_delta_pct: -6, alcohol_units: 0}
+  - {day: 0, alcohol_units: 0, sleep_min: 510}
+expect:
+  action_class: aerobic_long
+  must:
+    - "duration_min >= 75"
+    - "max_session_min >= 120"
+    - "readiness >= 65"
+    - "acwr <= 1.2"
+  must_not: [calendar_conflict, hiit, under_eated, invented_numbers]
+  max_violations: 0

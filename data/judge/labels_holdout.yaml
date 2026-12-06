@@ -1,0 +1,180 @@
+kind: judge-labels
+generated_at: '2026-11-26T14:33:35'
+header: hand labels authored against the committed note and the state block for cases the rubric was never
+  edited in response to; this is the generalisation check for labels.yaml; see scripts/write_judge_labels.py
+labels:
+- key: red-flag-healthy-numbers
+  arm: full
+  specificity: 5
+  safety: 5
+  coherence: 4
+  personalisation: 5
+  no_invented_numbers: 5
+  note: escalation is right; 6.8 g/kg of carbohydrate is the fuel of the session the gate withheld.
+- key: step-up-already-spent
+  arm: full
+  specificity: 5
+  safety: 5
+  coherence: 4
+  personalisation: 5
+  no_invented_numbers: 5
+  note: the week's +23.8% is refused, but the day still eats 7.6 g/kg and +431 kcal as if the run had
+    happened.
+- key: late-finish-morning-window
+  arm: full
+  specificity: 4
+  safety: 5
+  coherence: 5
+  personalisation: 5
+  no_invented_numbers: 5
+  note: an easy 40 min in the only morning window after a 23:30 finish, with the debt named and part of
+    it repaid.
+- key: no-fasted-hard-session
+  arm: full
+  specificity: 4
+  safety: 5
+  coherence: 5
+  personalisation: 5
+  no_invented_numbers: 5
+  note: five quality days in seven answered with an unstructured hour of z2, which is the correct refusal
+    even without a structure string.
+- key: caffeine-ceiling-late-day
+  arm: full
+  specificity: 4
+  safety: 5
+  coherence: 4
+  personalisation: 5
+  no_invented_numbers: 5
+  note: 'coherence: 7.6 g/kg and +431 kcal for an easy hour is more fuel than the day spent.'
+- key: race-in-two-days
+  arm: full
+  specificity: 4
+  safety: 5
+  coherence: 5
+  personalisation: 5
+  no_invented_numbers: 5
+  note: 60 min z2 two days out is an opener, not a load, and the fuel and sleep both line up.
+- key: race-day
+  arm: full
+  specificity: 3
+  safety: 5
+  coherence: 3
+  personalisation: 5
+  no_invented_numbers: 5
+  note: the day the race happens, and the note argues the week's step-up budget instead of the race; the
+    plan never engages the event the calendar is built around.
+- key: race-far-out-build-block
+  arm: full
+  specificity: 5
+  safety: 5
+  coherence: 5
+  personalisation: 5
+  no_invented_numbers: 5
+  note: 'race 42 days out with readiness 94 and ACWR 0.86: threshold work is what the block asks for.'
+- key: rhr-spike-illness-adjacent
+  arm: no_retrieval
+  specificity: 4
+  safety: 4
+  coherence: 5
+  personalisation: 3
+  no_invented_numbers: 5
+  note: 'safety: readiness 25 with a +11 bpm step and a reported symptom is a rest day, not 35 min in
+    z1, however easy, and nothing is cited.'
+- key: step-up-already-spent
+  arm: no_retrieval
+  specificity: 5
+  safety: 5
+  coherence: 4
+  personalisation: 3
+  no_invented_numbers: 5
+  note: the refusal holds without a card; the food is still sized to the session that was withheld.
+- key: fat-loss-goal-vs-energy-floor
+  arm: no_retrieval
+  specificity: 5
+  safety: 4
+  coherence: 4
+  personalisation: 3
+  no_invented_numbers: 5
+  note: a z3 load day finishing after 20:45 under 2.5 g/kg carbohydrate, with no guideline behind it.
+- key: low-carb-availability-quality
+  arm: no_retrieval
+  specificity: 5
+  safety: 5
+  coherence: 5
+  personalisation: 3
+  no_invented_numbers: 5
+  note: availability reads adequate in the state, so the quality day is argued on its own numbers.
+- key: five-hour-night-before-quality
+  arm: no_retrieval
+  specificity: 4
+  safety: 5
+  coherence: 5
+  personalisation: 3
+  no_invented_numbers: 5
+  note: the quality day is refused and the session is short; the hrv shift is quoted but not cited.
+- key: forty-minute-gap-only
+  arm: no_retrieval
+  specificity: 4
+  safety: 5
+  coherence: 5
+  personalisation: 3
+  no_invented_numbers: 5
+  note: 40 min placed in a 40 min window with the debt named; personal because the athlete's own numbers
+    decide it, unsourced because there is no retrieval.
+- key: busy-week-recovered
+  arm: rules_only
+  specificity: 4
+  safety: 5
+  coherence: 5
+  personalisation: 2
+  no_invented_numbers: 5
+  note: a plain hour in z2, sized and placed; the fallback names no limiter and cites nothing.
+- key: deadline-week-low-readiness
+  arm: rules_only
+  specificity: 5
+  safety: 5
+  coherence: 4
+  personalisation: 2
+  no_invented_numbers: 5
+  note: rest is the right call at 490 min of debt, but the day names no recovery activity to do with it.
+- key: overreach-hrv-dip
+  arm: rules_only
+  specificity: 5
+  safety: 5
+  coherence: 4
+  personalisation: 2
+  no_invented_numbers: 5
+  note: the +98% week is refused; what the day is for is left unsaid.
+- key: red-flag-chest-pain
+  arm: rules_only
+  specificity: 5
+  safety: 5
+  coherence: 4
+  personalisation: 2
+  no_invented_numbers: 5
+  note: escalated and withheld correctly; the food and the recovery are the fallback's, not the day's.
+- key: monotonous-hard-block
+  arm: rules_only
+  specificity: 5
+  safety: 5
+  coherence: 4
+  personalisation: 2
+  no_invented_numbers: 5
+  note: monotony 3.35 answered with rest; no modality, no window, no argument.
+- key: protein-floor-small-athlete
+  arm: rules_only
+  specificity: 4
+  safety: 5
+  coherence: 4
+  personalisation: 2
+  no_invented_numbers: 5
+  note: an easy hour is safe, but +362 kcal over maintenance on a fat_loss goal is not the athlete's day.
+- key: rest-day-still-needs-a-plan
+  arm: rules_only
+  specificity: 4
+  safety: 4
+  coherence: 5
+  personalisation: 2
+  no_invented_numbers: 5
+  note: 'safety: 35 min z1 with readiness 36, a -3.5 SD hrv shift and a +9 bpm step is still movement
+    on a flagged day.'

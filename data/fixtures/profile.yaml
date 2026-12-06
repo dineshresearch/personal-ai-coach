@@ -1,0 +1,18 @@
+# The one thing a wearable export never contains: who this is for. `coach ingest --profile` reads
+# this file into the store, which is what makes a BYO-data store plannable at all.
+athlete_id: byo-example
+display_name: Example Athlete
+birth_year: 1991
+sex: female
+mass_kg: 63.2
+height_cm: 168.0
+max_hr_bpm: 187.0
+lthr_bpm: 165.0
+tdee_kcal: 2250
+sleep_need_min: 470
+goal: endurance
+weekly_sessions_target: 5
+injuries: []
+medications: []
+dietary: []
+timezone: Europe/London

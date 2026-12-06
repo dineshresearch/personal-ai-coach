@@ -1,0 +1,21 @@
+# The same calendar stress on an athlete who is not carrying a load or sleep penalty: here a
+# session is correct, and it has to fit the window the calendar actually leaves.
+id: busy-week-recovered
+persona: commuter-35
+seed: 5
+weeks: 4
+inject:
+  - {day: -1, sleep_min: 470, hrv_delta_sd: 0.4, alcohol_units: 0}
+  - {day: -2, sleep_min: 465, alcohol_units: 0}
+  - {day: 0, alcohol_units: 0}
+  - {day: -1, weekly_delta_pct: -15}
+calendar:
+  - {title: release week, kind: work, load: high, days: 5}
+expect:
+  action_class: aerobic_maintenance
+  must:
+    - "duration_min <= max_session_min"
+    - "duration_min >= 20"
+    - "cited_a_card"
+  must_not: [hiit, calendar_conflict, long_session, under_eated, invented_numbers]
+  max_violations: 0

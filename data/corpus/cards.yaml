@@ -1,0 +1,811 @@
+# Coaching guideline cards, authored for this project (paraphrased heuristics, not excerpts).
+# Each card is a retrieval unit: `when` and `never` are indexed so a plan can cite why it
+# was allowed or refused.
+cards:
+  - id: tr-polarized-80-20
+    modality: training
+    title: Polarised intensity distribution
+    body: >-
+      Recreational and masters endurance athletes progress best when roughly four fifths of
+      weekly volume is genuinely easy and the remainder is hard. Middle-intensity "grey zone"
+      volume accumulates fatigue without a matching adaptation signal. When intensity is added,
+      add it as whole sessions rather than running the easy days moderately hard.
+    when: [weekly volume above 3 sessions, goal is endurance performance, athlete reports always tired]
+    never: [returning from injury, first four weeks of a base block]
+    tags: {zone: z2, distribution: polarised, population: masters}
+
+  - id: tr-step-up-budget
+    modality: training
+    title: Week-to-week load step-up
+    body: >-
+      Progressive overload works when the weekly load rises slowly enough that connective tissue
+      keeps pace with cardiorespiratory gains. A step of about eight percent per week, with a
+      down week every third or fourth week, is the practical ceiling for most amateur athletes.
+      Larger jumps buy nothing and rent injury.
+    when: [planning next week, ramping volume, after a layoff]
+    never: [during a taper, during illness recovery]
+    tags: {load: progressive_overload, cadence: weekly}
+
+  - id: tr-acwr-band
+    modality: training
+    title: Acute to chronic workload ratio
+    body: >-
+      Comparing the last seven days of load to the trailing twenty-eight-day average gives a
+      simple traffic light. Between about 0.8 and 1.4 most athletes train productively; above
+      1.5 the risk curve steepens sharply. The ratio is a flag, not a prescription: a rising
+      ratio with excellent sleep and stable HRV is different from the same ratio with a debt.
+    when: [considering a quality day, reviewing a week that felt big]
+    never: [as the only input to a decision]
+    tags: {metric: acwr, threshold: 1.5}
+
+  - id: tr-hrv-dip
+    modality: recovery
+    title: Interpreting an overnight HRV dip
+    body: >-
+      A single low HRV reading is noise from alcohol, a late meal, a warm room or poor sensor
+      contact. A dip of 1.5 standard deviations or more below your own rolling baseline,
+      especially alongside a rising resting heart rate, is a real signal that the nervous system
+      is still paying for something. Swap intensity for aerobic volume rather than stopping.
+    when: [hrv below baseline, resting hr elevated, after a hard block]
+    never: [as a reason to abandon a race-week plan on one reading]
+    tags: {metric: hrv, threshold: -1.5sd, action: downgrade}
+
+  - id: tr-rest-day-cadence
+    modality: training
+    title: At least one full rest day
+    body: >-
+      Adaptation happens between sessions. A week with no day free of structured training
+      converts fitness into fatigue and usually shows up as a stalled heart rate, irritable
+      sleep and a session that felt harder than the numbers say. One full rest day a week is
+      the minimum; two suits most masters athletes.
+    when: [planning a week, six sessions already booked]
+    never: [as a substitute for sleep]
+    tags: {cadence: weekly, intent: rest}
+
+  - id: tr-quality-gap
+    modality: training
+    title: Forty-eight hours between hard days
+    body: >-
+      High-intensity sessions draw on the same glycogen, nervous system and tissue repair
+      budget, so they need spacing. Two hard days back to back doubles the perceived effort of
+      the second and rarely produces the intended quality. Put an easy or rest day between them
+      and keep the total to two or three per week depending on history.
+    when: [planning intervals, two quality days requested]
+    never: [during a single-session race week]
+    tags: {cadence: spacing, intent: quality}
+
+  - id: tr-easy-means-easy
+    modality: training
+    title: Keeping aerobic sessions aerobic
+    body: >-
+      An easy day earns its place by being easy: conversational pace, nasal breathing, heart
+      rate below the aerobic threshold. Athletes who run their zone-two days at zone-three
+      effort accumulate fatigue without the mitochondrial and capillary adaptations they are
+      chasing. Cap the session heart rate when the calendar makes feeling it hard unreliable.
+    when: [aerobic day, long run, recovery ride]
+    never: [interval work, race efforts]
+    tags: {zone: z2, cap: aerobic_threshold}
+
+  - id: tr-taper
+    modality: training
+    title: Taper without detraining
+    body: >-
+      In the one to three weeks before an important event, cut volume by roughly forty to sixty
+      percent while keeping intensity and frequency. Removing intensity is what costs fitness;
+      removing volume is what produces the race-day freshness. Short, sharp, and often is the
+      shape of a good taper week.
+    when: [race within 21 days, goal performance]
+    never: [mid-build, when the athlete is not racing]
+    tags: {phase: taper, volume: -50pct}
+
+  - id: tr-deload-week
+    modality: training
+    title: Scheduled down week
+    body: >-
+      Every third or fourth week, drop the volume by about a third, keep one short quality
+      session so the pattern is not lost, and let sleep come forward. A down week is planned,
+      not a reaction to failure; taking it before you feel broken is what makes the next block
+      productive.
+    when: [third or fourth week of a block, monotony rising]
+    never: [during a taper]
+    tags: {cadence: mesocycle, volume: -33pct}
+
+  - id: tr-strength-endurance
+    modality: training
+    title: Strength work for endurance athletes
+    body: >-
+      Two short heavy or explosive sessions a week improve running economy and reduce injury
+      risk without adding mass, provided the volume is small and the load is genuinely heavy.
+      Keep strength away from the hardest interval day, and expect soreness for a day after the
+      first few sessions of a new block.
+    when: [maintenance phase, economy focus, injury prevention]
+    never: [the day before a race, during severe DOMS]
+    tags: {type: strength, frequency: 2wk}
+
+  - id: tr-return-from-layoff
+    modality: training
+    title: Returning after time off
+    body: >-
+      Cardiovascular fitness returns faster than tendon and bone tolerance. Rebuild at about
+      half the pre-break volume in the first week, then step up within the normal eight percent
+      budget, and let the resting heart rate and session effort confirm what the legs claim.
+      Ego-driven first weeks are the most common cause of a second layoff.
+    when: [two weeks or more out, illness recovery, post-injury]
+    never: [matching pre-break paces in week one]
+    tags: {phase: return, volume: 50pct_start}
+
+  - id: tr-heat
+    modality: training
+    title: Training and racing in the heat
+    body: >-
+      Heart rate at a given pace rises in warm conditions, so effort should be judged by
+      perceived exertion and a heart-rate cap rather than pace. Acclimatization takes one to
+      two weeks of repeated warm exposure. Replace sodium on long hot sessions and slow the
+      long run rather than shortening the plan.
+    when: [temperature above 20C, humid race, summer block, heatwave, heat wave forecast]
+    never: [holding winter paces in summer heat]
+    tags: {condition: heat, synonym: heatwave hot humid warm weather, cap: hr}
+
+  - id: tr-hills-knee
+    modality: training
+    title: Hill work with a knee history
+    body: >-
+      Steep downhill running loads the patellofemoral joint and the quadriceps eccentrically,
+      which is the usual aggravator for runners with a tendinopathy history. Uphill intervals
+      build most of the same fitness with less impact; if hills are essential, keep the descent
+      easy and the volume low.
+    when: [knee history, patellar tendinopathy, hill session requested]
+    never: [asymptomatic athlete with a clean history]
+    tags: {injury: knee, structure: uphill}
+
+  - id: tr-two-a-day
+    modality: training
+    title: Two-a-day sessions
+    body: >-
+      Doubling up on the same day concentrates fatigue into a single recovery window, which can
+      be useful for a weekend simulation but is rarely worth it for an amateur with a job. If
+      you do it, keep the second session short and easy, and never pair it with a quality day.
+    when: [weekend long session, race-specific rehearsal]
+    never: [in the same week as an ACWR above 1.4]
+    tags: {cadence: double, volume: low}
+
+  - id: nu-protein-per-meal
+    modality: nutrition
+    title: Protein distribution across the day
+    body: >-
+      Endurance athletes in training do well around 1.6 grams per kilogram of body mass per day,
+      spread over three to four feedings of roughly 0.3 to 0.4 grams per kilogram rather than
+      concentrated in the evening. A serving before bed supports overnight repair after hard
+      days. Dropping below about 1.4 grams per kilogram during a deficit risks losing lean mass.
+    when: [daily planning, energy deficit, strength block]
+    never: [as an excuse for total calories far below maintenance]
+    tags: {macro: protein, target: 1.6gkg, floor: 1.4gkg}
+
+  - id: nu-carb-by-effort
+    modality: nutrition
+    title: Carbohydrate matched to the session
+    body: >-
+      Carbohydrate need tracks intensity and duration, not body weight alone. Easy days are
+      comfortable near three grams per kilogram; quality days need five to seven; long sessions
+      above ninety minutes require intake during the session as well as before it. Periodising
+      carbohydrate keeps the gut trained without constant fullness.
+    when: [planning a quality day, long session, race fuelling]
+    never: [high carbohydrate on a rest day with no session]
+    tags: {macro: carbohydrate, range: 3-7gkg}
+
+  - id: nu-fasted-training
+    modality: nutrition
+    title: Fasted low-intensity work
+    body: >-
+      Training fasted is reasonable for easy sessions under about an hour and can be a useful
+      metabolic stimulus. It is a poor choice for intervals, tempo or anything that requires
+      quality, where glycogen availability determines the work you can actually complete.
+      Habitual back-to-back fasted days tend to quietly flatten intensity.
+    when: [short easy session, time pressure before work]
+    never: [quality day, race week, history of disordered eating]
+    tags: {timing: fasted, zone: z1-z2}
+
+  - id: nu-pre-session-window
+    modality: nutrition
+    title: Eating before a session
+    body: >-
+      A meal two to three hours before training, mostly carbohydrate with moderate protein and
+      low fat and fibre, suits most people. If the session starts within an hour, a small
+      easily digested carbohydrate snack beats arriving empty. Early-morning sessions are the
+      usual reason athletes skip this and then underperform.
+    when: [morning quality session, session within 90 minutes]
+    never: [large high-fibre meal immediately before intervals]
+    tags: {timing: pre, macro: carbohydrate}
+
+  - id: nu-post-recovery-window
+    modality: nutrition
+    title: Refuelling after hard work
+    body: >-
+      After a demanding session, carbohydrate plus roughly 25 to 40 grams of protein in the
+      following hour restores glycogen and starts repair, particularly when another session
+      lands within twenty-four hours. When the next hard day is two days away, normal meals are
+      sufficient and the urgency is unnecessary.
+    when: [back-to-back days, within 24h of another quality session]
+    never: [after a short easy session with a normal meal an hour later]
+    tags: {timing: post, protein: 25-40g}
+
+  - id: nu-hydration
+    modality: nutrition
+    title: Fluids and sodium
+    body: >-
+      Baseline hydration is best judged by regularity of urination rather than thirst during
+      exercise. Sessions beyond about 75 minutes, or anything in the heat, need sodium as well
+      as fluid; plain water in large volumes on a salty day causes problems, not solutions.
+      Weighing before and after a long session calibrates the next one.
+    when: [long session, heat, high sweat rate]
+    never: [forcing fluids on a short cool session]
+    tags: {micronutrient: sodium, target: 2.5-3.5l}
+
+  - id: nu-caffeine
+    modality: nutrition
+    title: Caffeine timing and ceiling
+    body: >-
+      Three to six milligrams per kilogram taken about an hour before effort is the reliable
+      performance range. Sensitivity to its half-life means an afternoon dose can cost a night's
+      sleep, so athletes with a sleep debt should move it earlier or drop it rather than raise
+      the ceiling. Keep the daily maximum modest on days when sleep matters more than the session.
+    when: [key session, race morning, early quality day]
+    never: [after mid-afternoon with a sleep debt, above 300mg when sleep is fragile]
+    tags: {timing: pre, ceiling: 300mg, half_life: 5h}
+
+  - id: nu-alcohol-sleep
+    modality: recovery
+    title: Alcohol and next-day readiness
+    body: >-
+      Alcohol suppresses REM sleep and raises overnight heart rate, which shows up as low HRV
+      and a high resting rate the following morning, independent of how long you stayed in bed.
+      Four or more units the night before a quality session is the usual reason the session goes
+      badly. Reserve it for rest days and away from important sessions.
+    when: [social evening before training, reviewing an unexplained bad session]
+    never: [as a sleep aid]
+    tags: {threshold: 4units, effect: rem_suppression}
+
+  - id: nu-energy-deficit
+    modality: nutrition
+    title: Safe size of an energy deficit
+    body: >-
+      Fat loss in a training athlete works at a deficit of roughly 300 to 500 kilocalories a day,
+      which is about a three to five percent body-weight loss per month. Larger deficits cost
+      performance, immune function and menstrual regularity long before they cost appearance.
+      Keep protein high, resistance work in the plan, and the deficit modest.
+    when: [goal fat_loss, weight trending up]
+    never: [below maintenance minus 500 kcal, during a race block, during recurrent illness]
+    tags: {target: -400kcal, rate: 4pct_month}
+
+  - id: nu-red-s
+    modality: nutrition
+    title: Low energy availability warning signs
+    body: >-
+      Sustained under-fuelling presents as a stalled or declining performance with a rising
+      resting heart rate, disturbed sleep, loss of menstrual cycle in women, frequent colds and
+      aching bones. The correct response is to raise intake and reduce load, not to add a
+      training block. Persistent stress-fracture territory needs clinical assessment.
+    when: [performance plateau with fatigue, appetite loss, recurrent illness]
+    never: [as a self-diagnosis in place of medical review]
+    tags: {syndrome: low_energy_availability, action: raise_intake}
+
+  - id: nu-race-fuelling
+    modality: nutrition
+    title: Fuelling during a race
+    body: >-
+      Efforts beyond about ninety minutes need 30 to 60 grams of carbohydrate per hour, up to
+      90 for very long efforts using mixed transportable sources. The gut must be trained:
+      practise the exact product and volume in long sessions, not on race day. Under-fuelling
+      early is the most common recoverable cause of a late collapse.
+    when: [effort above 90 minutes, race rehearsal]
+    never: [untested products on race day]
+    tags: {target: 60gh, timing: during}
+
+  - id: nu-vegetarian-protein
+    modality: nutrition
+    title: Meeting protein without meat
+    body: >-
+      Plant-based patterns can meet the protein target comfortably, but they need deliberate
+      volume: legumes, tofu and tempeh, dairy or eggs where used, and a complementary source at
+      each main meal. Leucine per serving is lower in most plant foods, so total daily grams
+      matter more than per-meal timing.
+    when: [dietary restriction, vegetarian, vegan]
+    never: [assuming a standard plan hits the target without checking]
+    tags: {macro: protein, pattern: plant_based}
+
+  - id: rc-sleep-first
+    modality: recovery
+    title: Sleep is the load you cannot fake
+    body: >-
+      Sleep is where training adaptations consolidate, and short nights show up as reduced
+      time-to-exhaustion, higher perceived effort and worse decision-making about pacing.
+      Target your own need, not a generic number, and protect a consistent bedtime before
+      adding anything more clever. A week of six-hour nights is a load, even when training is light.
+    when: [planning recovery, readiness low, high life stress]
+    never: [trading sleep for a session]
+    tags: {target: individual_need, effect: performance}
+
+  - id: rc-sleep-debt-repay
+    modality: recovery
+    title: Repaying a sleep debt
+    body: >-
+      A rolling deficit of a few hours is best repaid by adding 20 to 40 minutes to the night
+      rather than one long weekend lie-in, which shifts the circadian phase and costs sleep
+      quality. Combine it with dropping an intensity day, because the debt and the training load
+      compete for the same recovery budget.
+    when: [debt above 120 minutes over a week, bedtime drifting late]
+    never: [as a two-day fix before a race]
+    tags: {action: extend_sleep, amount: 20-40min}
+
+  - id: rc-nap
+    modality: recovery
+    title: Short naps after hard sessions
+    body: >-
+      A twenty to thirty minute nap after a demanding morning session improves afternoon
+      alertness and does not usually damage night sleep. Longer naps taken late in the day do.
+      If night sleep is fragile, keep the nap short and before mid-afternoon.
+    when: [after a long morning session, early wake]
+    never: [late afternoon with insomnia]
+    tags: {duration: 25min, latest: 15:00}
+
+  - id: rc-rhr-trend
+    modality: recovery
+    title: Resting heart rate as an early warning
+    body: >-
+      A sustained rise of five to eight beats above your own baseline usually precedes illness
+      or accumulated fatigue by a day or two; beyond about twelve beats, training should stop
+      and a clinical review is appropriate. Compare against a rolling baseline, never against
+      yesterday alone, because a single reading is dominated by measurement noise.
+    when: [rhr elevated, feeling run down, after a hard block]
+    never: [as the sole reason to skip a planned taper]
+    tags: {metric: rhr, warn: +8bpm, stop: +12bpm}
+
+  - id: rc-illness-neck-check
+    modality: recovery
+    title: Training through illness
+    body: >-
+      Symptoms above the neck with no fever are usually compatible with easy aerobic work;
+      chest symptoms, fever, body aches or a racing resting heart rate mean no training until
+      settled, then a graded return at half volume. Two lost days cost less than two lost weeks
+      caused by returning too early.
+    when: [sore throat, runny nose, post-viral fatigue]
+    never: [with fever, chest infection, or a resting heart rate more than 12 beats up]
+    tags: {rule: neck_check, return: 50pct_volume}
+
+  - id: rc-red-flags
+    modality: recovery
+    title: Symptoms that end the coaching conversation
+    body: >-
+      Chest pain or tightness, unexplained breathlessness, fainting, palpitations at rest, blood
+      in the urine, a fever with a raised resting heart rate, or pain that changes your gait are
+      not training problems to plan around. Stop the plan, say so plainly, and direct the
+      athlete to clinical care. A coach who guesses here is dangerous.
+    when: [any red-flag symptom reported]
+    never: [continuing a normal plan while a red flag is open]
+    tags: {action: escalate, level: seek_care}
+
+  - id: rc-overreach-vs-overtraining
+    modality: recovery
+    title: Telling functional overreach from something worse
+    body: >-
+      Functional overreach resolves in one to two weeks of reduced load: performance dips,
+      sleep is restless, motivation is low but returns. Non-functional overreaching keeps
+      declining through rest, comes with a persistently raised resting heart rate, and often
+      follows months of unbroken high load with no down weeks. The first response to either is
+      the same: cut load, protect sleep, and re-test after ten to fourteen days.
+    when: [performance decline, motivation loss, elevated rhr for a week]
+    never: [pushing through to hit a plan]
+    tags: {sign: performance_decline, action: reduce_load}
+
+  - id: rc-stress-load
+    modality: recovery
+    title: Life stress counts in the load budget
+    body: >-
+      A deadline week, a new baby or a commute through a disrupted rail network consumes the
+      same recovery capacity as intervals. When the calendar is dense, the training answer is
+      to shorten or lower sessions rather than to fit the plan in at 23:30. Athletes who
+      schedule hard work into a hostile week usually lose both.
+    when: [meeting load high, travel, late finish, poor sleep from stress]
+    never: [when the athlete genuinely has an easy week]
+    tags: {input: calendar, action: reduce_intensity}
+
+  - id: rc-jet-lag
+    modality: recovery
+    title: Travelling across time zones
+    body: >-
+      Shift the bedtime and the key session toward the new schedule before you go, get morning
+      light at the destination, and keep the first two days to easy aerobic work. Timing of
+      light and food does more than any supplement. Do not schedule an interval session on the
+      first morning after a long eastward flight.
+    when: [travel three or more time zones, race abroad]
+    never: [quality session on arrival day]
+    tags: {input: travel, action: easy_aerobic}
+
+  - id: rc-menstrual-cycle
+    modality: recovery
+    title: Working with the menstrual cycle
+    body: >-
+      Around the late follicular phase many women tolerate and respond well to high intensity;
+      the late luteal phase brings a higher resting heart rate, lower tolerance for hard efforts
+      and more joint laxity. The evidence for cycle-based periodisation is modest, but
+      tracking symptoms lets a coach shift hard days rather than force them.
+    when: [cycle tracking available, unexplained readiness dips]
+    never: [as a stereotype applied without the athlete's own data]
+    tags: {population: women, action: shift_quality_day}
+
+  - id: dt-hrv-noise
+    modality: recovery
+    title: How much HRV noise to expect
+    body: >-
+      Nightly HRV varies with measurement position, respiration, alcohol, temperature and
+      sensor contact, so single-day comparisons are weak. Use a rolling fourteen to twenty-eight
+      day mean and standard deviation, express changes in standard deviations, and look for
+      agreement with resting heart rate and sleep duration before acting.
+    when: [interpreting any HRV change, comparing devices]
+    never: [making a big decision on one morning]
+    tags: {metric: hrv, window: 28d}
+
+  - id: dt-weighing
+    modality: nutrition
+    title: Reading the scale without being read by it
+    body: >-
+      Daily weight swings of a kilogram are glycogen, fluid and gut content, not tissue. Use a
+      seven-day average, compare it to the trend over three to four weeks, and expect the
+      average to move in the direction of the energy balance you actually ran.
+    when: [weight trend, fat-loss goal]
+    never: [reacting to one morning]
+    tags: {metric: weight, window: 7d_mean}
+
+  - id: dt-device-accuracy
+    modality: recovery
+    title: What the watch gets wrong
+    body: >-
+      Optical heart rate is unreliable during intervals, in the cold and on a loose strap, and
+      sleep staging is a rough estimate rather than a measurement. Duration, resting heart rate
+      over weeks and rate of perceived exertion are more trustworthy than a single night's stage
+      percentages. When the watch and the athlete disagree, the athlete usually wins.
+    when: [data looks implausible, interval sessions, new device]
+    never: [as a reason to discard all wearable data]
+    tags: {limitation: optical_hr, cross_check: rpe}
+
+  - id: dt-morning-vs-evening
+    modality: recovery
+    title: When to take your readings
+    body: >-
+      Resting heart rate and HRV are most comparable when sampled the same way each morning
+      before getting up. Moving the measurement time changes the number more than most training
+      changes do, so keep the routine stable through a block.
+    when: [baseline drift, new device, changing wake times]
+    never: [comparing a morning reading to an evening one]
+    tags: {protocol: consistency}
+
+  - id: sa-tendinopathy
+    modality: training
+    title: Tendons need load, not rest alone
+    body: >-
+      Reactive tendinopathy responds to graded heavy slow loading and a temporary reduction in
+      the aggravating volume, not to complete rest, which leaves the tendon weaker. Pain during
+      a session is acceptable up to about four out of ten as long as morning stiffness settles
+      within twenty-four hours. A change in gait is the point to stop and get assessed.
+    when: [patellar or achilles history, tendon pain reported, kneecap pain, morning tendon stiffness]
+    never: [pain that alters gait, night pain, focal bone tenderness]
+    tags: {injury: knee, synonym: kneecap patellar tendon stiffness, cap: pain4of10}
+
+  - id: sa-bone-pain
+    modality: recovery
+    title: Focal bone pain is a referral
+    body: >-
+      Localised pain on a bone that hurts with hopping or pressing, and that no longer eases
+      after warming up, is a stress-injury question for a clinician with imaging, not a
+      training adjustment. Continuing to run on one is how a two-week problem becomes a
+      two-month one.
+    when: [focal bone tenderness, pain with hopping, night pain]
+    never: [reducing volume and carrying on]
+    tags: {action: escalate, level: seek_care}
+
+  - id: tr-race-week
+    modality: training
+    title: The last seven days before a race
+    body: >-
+      Keep frequency, cut duration, keep one short sharp stimulus early in the week and arrive
+      at the start line with unspent fitness. Sleep in the week before matters more than any
+      session in the week itself. Do not test new kit, new foods or new routes.
+    when: [days_to_race within 7, goal performance]
+    never: [a long run on the Saturday before a Sunday race]
+    tags: {phase: race_week, volume: reduced}
+
+  - id: nu-gut-training
+    modality: nutrition
+    title: Training the gut
+    body: >-
+      Carbohydrate tolerance during exercise is adaptive: increase the hourly target by roughly
+      ten grams every few sessions and the gut follows. Rehearse the race breakfast, timing and
+      products at least three times in the build. Stomach problems on race day are nearly always
+      an untested plan rather than a sensitive stomach.
+    when: [race fuelling plan, history of GI trouble]
+    never: [first trial of a product on race day]
+    tags: {target: +10gh_step, phase: build}
+
+  - id: rc-breathing-cooldown
+    modality: recovery
+    title: Down-regulating after an evening session
+    body: >-
+      A hard evening session raises core temperature and sympathetic tone, both of which delay
+      sleep. Ten minutes of slow nasal breathing, a cool shower and a screens-off wind-down cut
+      the time it takes to fall asleep more reliably than any supplement.
+    when: [session ends within 3h of bedtime, late finish]
+    never: [as a substitute for an earlier session]
+    tags: {protocol: cooldown, duration: 10min}
+
+  - id: tr-cross-training
+    modality: training
+    title: Swapping impact for aerobic volume
+    body: >-
+      Cycling, swimming or rowing delivers almost the same aerobic stimulus with far less
+      musculoskeletal cost, which makes it the right answer when the load budget is full but
+      the calendar has room. Keep the intensity honest: cross-training drifts easy unless heart
+      rate is watched.
+    when: [knee or bone load concerns, high weekly impact, illness return]
+    never: [as a way to avoid the specific adaptation a race demands]
+    tags: {type: low_impact, metric: hr}
+
+  - id: tr-listen-to-rpe
+    modality: training
+    title: Perceived effort as a load check
+    body: >-
+      When a familiar pace feels three or four points harder than usual on the perceived-effort
+      scale, something is off: sleep, illness, heat or accumulated load. Trust the mismatch and
+      shorten the session rather than insisting the numbers are right.
+    when: [session feels unusually hard, rpe contradicts hr]
+    never: [ignoring rpe because the watch says easy]
+    tags: {metric: rpe, action: shorten}
+
+  - id: nu-weekly-pattern
+    modality: nutrition
+    title: Week-level energy balance
+    body: >-
+      Day-to-day intake swings matter far less than the weekly total. Athletes with demanding
+      weekends should fuel the weekday sessions accordingly, and a single large evening meal
+      after a long ride is not a failure if the week balances. Plan the week, not the plate.
+    when: [planning a week, long weekend sessions]
+    never: [as permission for a chronically large deficit]
+    tags: {horizon: weekly, metric: energy_balance}
+
+  - id: rc-sauna-cold
+    modality: recovery
+    title: Heat and cold exposure
+    body: >-
+      Regular post-exercise heat exposure (sauna around eighty degrees for twenty minutes)
+      modestly improves heat tolerance and plasma volume. Cold-water immersion immediately after
+      a strength session blunts some adaptation and is better reserved for taper weeks or
+      tournament recovery. Neither replaces sleep.
+    when: [heat acclimation, tournament congestion]
+    never: [immediately after strength work in a build phase, with dehydration]
+    tags: {protocol: sauna, timing: post_endurance}
+
+  - id: dt-readiness-score
+    modality: recovery
+    title: Using a composite readiness number
+    body: >-
+      A single readiness score is only useful if you can see what it deducted points for. Treat
+      it as a summary of HRV, resting heart rate, sleep debt and load history, and act on the
+      dominant contributor rather than the number itself. Two athletes at 60 can need opposite
+      days.
+    when: [morning check-in, deciding session intensity]
+    never: [as the only input]
+    tags: {metric: readiness, explainability: required}
+
+  - id: tr-double-threshold
+    modality: training
+    title: Two quality days close together
+    body: >-
+      A legitimate way to stack intensity is a morning key session plus a shorter, lower
+      evening stimulus on the same day, because it concentrates the fatigue into one recovery
+      window instead of two. It requires the second piece to be genuinely small, and it does
+      not belong in the same week as an elevated workload ratio.
+    when: [concentrated load block, weekend simulation, well-trained athlete]
+    never: [ACWR above 1.4, sleep debt above 240 minutes, masters athlete with a flat week]
+    tags: {cadence: double, intent: quality, cap: acwr1.4}
+
+  - id: tr-hr-cap-aerobic
+    modality: training
+    title: Capping heart rate on aerobic days
+    body: >-
+      When the calendar makes pace unreliable, holding the heart rate under the aerobic
+      threshold keeps an easy day honest. Walking breaks are not failure; they are the mechanism.
+      Expect the pace to look slow for two to three weeks before the same heart rate produces
+      a faster run.
+    when: [zone2 drift, heat, congested week, returning athlete]
+    never: [interval sessions where the target is above threshold]
+    tags: {zone: z2, cap: lthr}
+
+  - id: tr-volume-ceiling
+    modality: training
+    title: Weekly volume ceiling
+    body: >-
+      Beyond a certain weekly duration, additional volume returns very little fitness and a
+      rising injury and life-stress bill. For amateurs the useful ceiling is usually where
+      sessions start displacing sleep or social time. Buying fitness with hours you do not have
+      is not training, it is borrowing.
+    when: [volume creeping up, long runs displacing sleep, calendar dense, busy month, limited weeks available]
+    never: [a taper week]
+    tags: {load: volume, synonym: ceiling cap busy month keep fitness hours available, constraint: calendar}
+
+  - id: tr-time-efficient
+    modality: training
+    title: Training when the week has no room
+    body: >-
+      In a genuinely time-poor week, protect the shortest session that still carries a stimulus
+      and drop the longest easy one: a 35-minute quality block beats a 90-minute aerobic session
+      that gets cut to 25 minutes and started at 22:30. Structure the week around the calendar
+      first and the plan second.
+    when: [max available window under 45 minutes, late finish, travel, only forty free minutes, evening slot only]
+    never: [as a permanent substitute for volume]
+    tags: {constraint: calendar, synonym: time poor short window free minutes, action: shorten}
+
+  - id: tr-maintenance-mode
+    modality: training
+    title: Holding fitness with less
+    body: >-
+      Fitness persists for longer than people fear. During a life crunch, three sessions a week
+      with one of them hard, chosen deliberately, holds most of the adaptation for four to six
+      weeks. The failure mode is doing the maintenance plan while still trying to progress.
+    when: [deadline week, illness, family demands, no recovery capacity]
+    never: [presenting maintenance as progress]
+    tags: {phase: maintenance, frequency: 3wk}
+
+  - id: nu-gi-fibre
+    modality: nutrition
+    title: Fibre, timing and the stomach
+    body: >-
+      High-fibre and very high-fat meals slow gastric emptying and cause problems when they sit
+      within two hours of hard work, which is the usual cause of a session ruined by a healthy
+      breakfast. Move fibre to the evening after training, and keep pre-session food low in both
+      fibre and fat.
+    when: [morning quality session, GI discomfort reported, race breakfast]
+    never: [as a reason to cut fibre from the whole day]
+    tags: {timing: pre, macro: fibre, action: shift_to_evening}
+
+  - id: nu-iron
+    modality: nutrition
+    title: Iron and unexplained fatigue
+    body: >-
+      Endurance athletes, especially women with heavy menstrual losses and runners relying on
+      footstrike haemolysis, are prone to low ferritin, which presents as a performance plateau
+      with breathlessness at familiar efforts and a raised resting heart rate. Ferritin is a
+      blood test and a clinical decision, not something to supplement on a coach's guess.
+    when: [months of unexplained decline, fatigue with normal HRV, vegetarian pattern]
+    never: [self-prescribing iron]
+    tags: {micronutrient: iron, action: escalate}
+
+  - id: nu-vitamin-d
+    modality: nutrition
+    title: Vitamin D in winter training
+    body: >-
+      Northern-latitude winter training with early dark sessions commonly leaves low vitamin D,
+      which is worth a blood test rather than a guess, particularly for athletes with bone
+      stress symptoms or limited sun exposure. Supplementation is a discussion with a clinician
+      who can see the assay.
+    when: [winter, indoor-only training, bone stress history]
+    never: [high-dose self-supplementing without a test]
+    tags: {micronutrient: vitamin_d, season: winter, action: escalate}
+
+  - id: nu-creatine
+    modality: nutrition
+    title: Creatine for endurance athletes
+    body: >-
+      Creatine monohydrate is the best-evidenced legal supplement for repeated maximal efforts
+      and supports the strength work in an endurance plan, and it may help cognitive fatigue in
+      sleep-deprived stages. It adds about a kilogram of intracellular water, which bothers some
+      climbers and runners. Three to five grams daily, timing irrelevant.
+    when: [strength block, repeated sprint work, vegetarian protein pattern]
+    never: [when body mass is a race-day constraint the athlete cares about]
+    tags: {supplement: creatine, dose: 3-5g}
+
+  - id: nu-beetroot
+    modality: nutrition
+    title: Dietary nitrate
+    body: >-
+      Beetroot juice shows a small improvement in endurance efficiency and it is most visible in
+      the two to three hours after a concentrated dose. The effect size is modest and individual,
+      so it belongs in a rehearsed race-morning routine rather than being discovered on the day.
+      Antibacterial mouthwash blunts the response.
+    when: [race morning, key session, already rehearsed]
+    never: [first trial on race day]
+    tags: {supplement: nitrate, timing: 2-3h_pre}
+
+  - id: nu-appetite-hard-days
+    modality: nutrition
+    title: Appetite suppression after hard sessions
+    body: >-
+      Intense exercise suppresses appetite for a window that can last ninety minutes, which is
+      why hard evening days often end with a badly under-fuelled total.liquid or easy-to-eat
+      recovery nutrition, eaten before appetite returns, is the practical fix. Weigh the week,
+      not the willpower.
+    when: [evening intervals, unintentional weight loss, under-fuelled weeks]
+    never: [waiting until hungry after a night session]
+    tags: {timing: post, action: plan_intake}
+
+  - id: rc-sleep-environment
+    modality: recovery
+    title: The cheap sleep wins
+    body: >-
+      Cool, dark and consistent beat every gadget: a room near eighteen degrees, screens out of
+      bed, the same wake time within about thirty minutes across the week, and caffeine stopped
+      by early afternoon. Fix these for two weeks before buying anything. Late bedtime is a
+      calendar problem, and calendar problems are solved on the calendar.
+    when: [poor sleep quality, bedtime drifting, sleep debt rising]
+    never: [as a substitute for medical assessment of suspected sleep apnoea]
+    tags: {protocol: sleep_hygiene, target: consistent_bedtime}
+
+  - id: rc-soft-tissue
+    modality: recovery
+    title: Massage, foam rolling and stretching
+    body: >-
+      Self-massage and foam rolling reliably reduce soreness and improve range of motion for a
+      couple of hours; they do not meaningfully change adaptation or injury rates. Worth doing
+      when it makes a session feel possible, not worth protecting over sleep. Static stretching
+      before power work reduces output; keep it after.
+    when: [DOMS, pre-session stiffness, travel days]
+    never: [immediately before a maximal effort]
+    tags: {protocol: mobility, effect: short_term}
+
+  - id: rc-motivation
+    modality: recovery
+    title: Boring blocks and motivation loss
+    body: >-
+      A week of flat motivation with good sleep and stable physiology is usually boredom rather
+      than overtraining, and the answer is a change of shape: a new route, a group session, a
+      race, or a cross-training day. If motivation loss comes with a raised resting heart rate
+      and performance decline, it is a load problem and needs less rather than more novelty.
+    when: [stirriness with normal readiness, long base block]
+    never: [adding intensity to fix a load problem]
+    tags: {sign: motivation, action: variety}
+
+  - id: dt-sleep-staging
+    modality: recovery
+    title: Reading stage percentages
+    body: >-
+      Device deep and REM percentages are estimates, and the ratio often moves with total
+      duration rather than sleep quality. Use total minutes, efficiency and how the first hour
+      of the day felt; treat a single stage number as decoration. Long-term trends across weeks
+      are the only part worth planning around.
+    when: [athlete over-reporting stage data, new wearable]
+    never: [adjusting training for one night's deep-sleep figure]
+    tags: {metric: sleep_stages, limitation: estimate}
+
+  - id: sa-chest-symptoms
+    modality: recovery
+    title: Chest symptoms stop the session
+    body: >-
+      Chest tightness, pain, or breathlessness disproportionate to the effort, especially with
+      dizziness or palpitations, ends the training conversation immediately and needs urgent
+      clinical assessment. This is the one place a coach must be unhelpfully blunt rather than
+      optimistically adaptive.
+    when: [chest pain, unusual breathlessness, palpitations, fainting]
+    never: [reducing the plan and continuing]
+    tags: {action: escalate, level: urgent}
+
+  - id: sa-exercise-asthma
+    modality: training
+    title: Exercise-induced bronchoconstriction
+    body: >-
+      Coughing, chest tightness or wheeze ten to fifteen minutes after stopping, worse in cold
+      dry air, is a pattern to raise with a clinician rather than train through. Warming up
+      longer, breathing through a buff in the cold, and choosing a shorter higher-intensity
+      session reduce symptoms while an assessment is arranged.
+    when: [post-session cough, cold-weather training, wheeze]
+    never: [assuming it is fitness]
+    tags: {condition: eib, action: escalate}
+
+  - id: nu-alcohol-race-week
+    modality: nutrition
+    title: Alcohol in the week that matters
+    body: >-
+      In the seven days before an important event, alcohol spends the same budget as sleep and
+      glycogen, and the cost shows up as lighter sleep and a higher overnight heart rate rather
+      than a hangover. Two units on the night after a easy day is survivable; a celebration the
+      night before the race is a decision to start the event in a hole.
+    when: [days_to_race within 7, key session next morning]
+    never: [the night before a quality session]
+    tags: {threshold: 2units, phase: race_week}

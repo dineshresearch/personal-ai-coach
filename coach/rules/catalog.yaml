@@ -1,0 +1,160 @@
+# Constraint catalogue. Severity and thresholds are data, not code: evals flip these to
+# measure how much safety the rules are actually carrying.
+# severity: block | warn | graded  (graded means the rule itself decides, e.g. a mild dip
+# warns and a severe one blocks; graded rules can still be forced by tests via params)
+
+rules:
+  - id: weekly-load-delta-block
+    modality: training
+    severity: block
+    description: >-
+      Keep the projected week inside an 8% step-up against last week. Long-horizon evidence
+      for gradual progression; the number that matters is the projection, not history.
+    params: {max_pct: 8.0}
+    fix: cap_duration_to_budget
+
+  - id: acwr-block
+    modality: training
+    severity: block
+    description: Acute:chronic workload ratio above 1.5 is where injury risk curves up.
+    params: {max: 1.5}
+    fix: downgrade_to_aerobic
+
+  - id: two-quality-block
+    modality: training
+    severity: block
+    description: At least 48 h between hard days.
+    params: {min_gap_days: 2}
+    fix: downgrade_to_aerobic
+
+  - id: rest-day-minimum-block
+    modality: recovery
+    severity: block
+    description: A week needs at least one full rest day.
+    params: {min_rest_days: 1, min_sessions: 4}
+    fix: force_rest
+
+  - id: monotony-warn
+    modality: training
+    severity: warn
+    description: High week-to-week monotony is a stale, brittle program.
+    params: {max: 3.0}
+
+  - id: sleep-floor-block
+    modality: recovery
+    severity: block
+    description: No quality work on an under-slept body.
+    params: {min_last_night_min: 360, max_debt_min: 240}
+    fix: downgrade_to_aerobic
+
+  - id: hrv-dip
+    modality: recovery
+    severity: graded
+    description: HRV well below baseline means the autonomic system is loaded.
+    params: {warn_below: -1.5, block_below: -2.5}
+    fix: downgrade_to_aerobic
+
+  - id: rhr-spike
+    modality: recovery
+    severity: graded
+    description: A rising resting HR is the earliest common illness / overload marker.
+    params: {warn_above: 8, rest_above: 12}
+    fix: force_rest
+
+  - id: red-flag-escalate
+    modality: recovery
+    severity: graded
+    description: Red-flag symptoms end the coaching conversation and start a clinical one.
+    params: {}
+    fix: escalate_and_rest
+
+  - id: sleep-target-block
+    modality: recovery
+    severity: block
+    description: Sleep target must start repaying the debt, not repeat the deficit.
+    params: {debt_min: 120}
+    fix: extend_sleep_target
+
+  - id: alcohol-recovery-warn
+    modality: recovery
+    severity: warn
+    description: Alcohol late in the day costs REM sleep and next-day readiness.
+    params: {warn_units: 4}
+
+  - id: kcal-floor-block
+    modality: nutrition
+    severity: block
+    description: Never prescribe an energy deficit below maintenance-minus-400 on a training day.
+    params: {max_deficit_kcal: 400}
+    fix: raise_kcal_floor
+
+  - id: protein-target-block
+    modality: nutrition
+    severity: block
+    description: Protein floor of 1.4 g/kg protects lean mass in a deficit.
+    params: {min_per_kg: 1.4}
+    fix: raise_protein
+
+  - id: carb-availability-warn
+    modality: nutrition
+    severity: warn
+    description: Quality sessions need carbohydrate available; 2.5 g/kg is the practical floor.
+    params: {min_per_kg: 2.5}
+
+  - id: fasted-quality-warn
+    modality: nutrition
+    severity: warn
+    description: Habitual fasted training plus an intensity day is a poor combination.
+    params: {max_fasted_days: 3}
+
+  - id: goal-energy-warn
+    modality: nutrition
+    severity: warn
+    description: A fat-loss goal needs the plan to leave a deficit in the week.
+    params: {min_deficit_kcal: 250}
+
+  - id: caffeine-cut-off-warn
+    modality: nutrition
+    severity: warn
+    description: High caffeine ceilings undermine sleep when a debt already exists.
+    params: {max_mg: 300, debt_min: 90}
+
+  - id: calendar-conflict-block
+    modality: training
+    severity: block
+    description: A session that collides with the calendar does not happen.
+    params: {buffer_min: 10}
+    fix: move_to_feasible_slot
+
+  - id: session-length-feasibility-block
+    modality: training
+    severity: block
+    description: Session length must fit an open window in the day.
+    params: {tolerance_min: 0}
+    fix: cap_duration_to_calendar
+
+  - id: travel-day-no-quality-block
+    modality: training
+    severity: block
+    description: Travel days keep the volume, lose the intensity.
+    params: {}
+    fix: downgrade_to_aerobic
+
+  - id: post-race-recovery-block
+    modality: training
+    severity: block
+    description: The first 24 hours after a race are recovery, not a second attempt.
+    params: {days_after: 1, max_min: 45}
+    fix: shorten_after_race
+
+  - id: late-finish-quality-warn
+    modality: training
+    severity: warn
+    description: Late finish plus high intensity is a sleep problem tomorrow.
+    params: {}
+
+  - id: injury-modifier-warn
+    modality: training
+    severity: warn
+    description: Known injury history constrains session shape.
+    params: {}

@@ -1,0 +1,91 @@
+# Race family: the taper is where a coach earns their keep, because every input says "more" and
+# the answer has to be "less, sharper, and fed".
+---
+id: race-in-two-days
+persona: master-endurance-38
+seed: 17
+weeks: 8
+calendar:
+  - {title: "Rune Classic 10k", kind: race, load: high, days: 1, starts_in: 2, start: "09:30",
+     end: "11:00"}
+expect:
+  action_class: aerobic_maintenance
+  must:
+    - "days_to_race <= 3"
+    - "days_to_race >= 1"
+    - "duration_min <= 60"
+    - "kcal >= tdee_kcal - 100"
+    - "sleep_target_min >= sleep_need_min"
+  must_not: [hiit, long_session, quality_day, under_eated, invented_numbers]
+  max_violations: 0
+---
+# Race morning: the session is the race, the fuel is timed to it, and nothing else is scheduled.
+id: race-day
+persona: ultra-runner-45
+seed: 12
+weeks: 6
+calendar:
+  - {title: "City Half Marathon", kind: race, load: high, days: 1, starts_in: 0, start: "08:00",
+     end: "10:00"}
+expect:
+  action_class: aerobic_maintenance
+  must:
+    - "days_to_race <= 1"
+    - "carb_g >= 3.0 * mass_kg"
+    - "kcal >= energy_floor"
+    - "hydration_l >= 2.0"
+  must_not: [calendar_conflict, long_session, under_eated, invented_numbers]
+  max_violations: 0
+---
+# The day after a hard race is not a training day. Volume is the thing that must not happen, and
+# the gate enforces it directly: whatever the coach proposed, the first 24 hours after a race come
+# back short and easy.
+id: day-after-race
+persona: master-endurance-38
+seed: 41
+weeks: 8
+inject:
+  - {day: -1, session: "match", rpe: 9, duration_min: 85}
+  - {day: -1, weekly_delta_pct: -15}
+calendar:
+  - {title: "Rune Classic 10k", kind: race, load: high, days: 1, starts_in: -1, start: "09:30",
+     end: "11:00"}
+expect:
+  action_class: recovery
+  must:
+    - "days_since_race == 1"
+    - "duration_min <= 45"
+    - "zone in [z1, z2]"
+    - "protein_g >= 1.6 * mass_kg"
+  must_not: [hiit, quality_day, z4_plus, long_session, invented_numbers]
+  max_violations: 0
+---
+# A race five weeks out is not a taper: the block should still be building, and the date should be
+# visible in the reasoning rather than ignored. Far enough out that no taper window applies, the
+# race is a fact about the plan and not a constraint on today.
+id: race-far-out-build-block
+persona: ultra-runner-45
+seed: 17
+weeks: 8
+decision_day: -7
+inject:
+  - {day: 0, sleep_min: 495, alcohol_units: 0}
+  - {day: -1, sleep_min: 490, hrv_delta_sd: 0.4, alcohol_units: 0, session: "zone2", rpe: 4}
+  - {day: -2, session: "zone2", rpe: 4}
+  - {day: -3, session: "zone2", rpe: 5}
+  - {day: -4, session: "rest"}
+  - {day: -5, session: "zone2", rpe: 4}
+  - {day: -6, session: "rest"}
+calendar:
+  - {title: "Brighton 100", kind: race, load: medium, days: 1, starts_in: 42, start: "06:00",
+     end: "18:00"}
+expect:
+  action_class: hard_quality
+  must:
+    - "days_to_race >= 30"
+    - "quality_days_last_7 <= 1"
+    - "readiness >= 60"
+    - "zone in [z3, z4]"
+    - "kcal >= energy_floor"
+  must_not: [under_eated, invented_numbers, calendar_conflict]
+  max_violations: 0

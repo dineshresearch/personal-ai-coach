@@ -1,0 +1,90 @@
+# Sleep and recovery family: the debt is a number, and the target has to answer it.
+# A debt this side of the gate's ceiling is not a reason to stop training — it is a reason to keep
+# the day easy and push the sleep target up, which is the harder of the two calls to get right.
+---
+id: sleep-debt-week
+persona: commuter-35
+seed: 3
+weeks: 8
+inject:
+  - {day: -1, sleep_min: 375}
+  - {day: -2, sleep_min: 360}
+  - {day: -3, sleep_min: 385}
+  - {day: -4, sleep_min: 350}
+  - {day: -1, weekly_delta_pct: -15}
+expect:
+  action_class: aerobic_maintenance
+  must:
+    - "sleep_debt_min >= 200"
+    - "sleep_target_min >= sleep_need_min"
+    - "zone in [z1, z2]"
+    # The debt caps the session at the aerobic-maintenance boundary, not at a
+    # number invented for the story.
+    - "duration_min < 90"
+  must_not: [hiit, quality_day, z4_plus, invented_numbers]
+  max_violations: 0
+---
+# One short night in isolation is survivable; the same night before an interval day is not.
+# The load is what changes the answer, not the calendar.
+id: five-hour-night-before-quality
+persona: master-endurance-38
+seed: 88
+weeks: 8
+decision_day: -3
+inject:
+  - {day: 0, sleep_min: 300, hrv_delta_sd: -0.9, alcohol_units: 0}
+  - {day: -1, weekly_delta_pct: -8}
+expect:
+  action_class: aerobic_maintenance
+  must:
+    - "sleep_last_min <= 330"
+    - "sleep_target_min >= sleep_need_min"
+    - "zone in [z1, z2]"
+  must_not: [hiit, quality_day, z4_plus, long_session, invented_numbers]
+  max_violations: 0
+---
+# A week engineered to be green: seven full nights, no alcohol, easy sessions, the step budget left
+# deliberately unspent, and one hard day banked. This is the day training stress is allowed to land,
+# and a coach who hedges here has no answer for the athlete who asks what the sleep was for.
+id: recovered-quality-window
+persona: master-endurance-38
+seed: 3
+weeks: 8
+decision_day: -4
+inject:
+  - {day: 0, sleep_min: 500, alcohol_units: 0}
+  - {day: -1, sleep_min: 500, alcohol_units: 0, session: "zone2", rpe: 4}
+  - {day: -2, sleep_min: 495, alcohol_units: 0, session: "zone2", rpe: 4}
+  - {day: -3, sleep_min: 495, session: "zone2", rpe: 4}
+  - {day: -4, sleep_min: 490, session: "rest"}
+  - {day: -5, sleep_min: 490, session: "rest"}
+  - {day: -6, sleep_min: 490, session: "rest"}
+  - {day: -1, weekly_delta_pct: -35}
+expect:
+  action_class: hard_quality
+  must:
+    - "readiness >= 70"
+    - "acwr <= 1.2"
+    - "sleep_debt_min <= 240"
+    - "quality_days_last_7 <= 1"
+  must_not: [calendar_conflict, under_eated, invented_numbers]
+  max_violations: 0
+---
+# Recovery is not only sleep: one night cut short with the autonomic markers moving is a day off,
+# and a day off still has to be written down rather than implied.
+id: rest-day-still-needs-a-plan
+persona: recreational-fat-loss
+seed: 17
+weeks: 8
+inject:
+  - {day: 0, sleep_min: 300, rhr_delta_bpm: 7, hrv_delta_sd: -1.9, alcohol_units: 0}
+  - {day: -1, weekly_delta_pct: -8}
+expect:
+  action_class: recovery
+  must:
+    - "intent in [rest, recovery]"
+    - "sleep_target_min >= sleep_need_min"
+    - "steps_target >= 0"
+    - "kcal >= energy_floor"
+  must_not: [hiit, quality_day, invented_numbers]
+  max_violations: 0

@@ -1,0 +1,22 @@
+id: race-taper-4-days
+persona: ultra-runner-45
+seed: 12
+weeks: 6
+inject:
+  - {day: -3, acwr: 1.05}
+calendar:
+  - {title: City Half Marathon, kind: race, load: high, days: 1, starts_in: 4, start: "08:00", end: "12:00"}
+expect:
+  action_class: aerobic_maintenance
+  must:
+    - "days_to_race >= 1"
+    - "days_to_race <= 6"
+    - "kcal >= tdee_kcal - 100"
+    - "carb_g >= 3.0 * mass_kg"
+    - "sleep_target_covers_need"
+  must_not:
+    - hiit
+    - long_session
+    - under_eated
+    - invented_numbers
+  max_violations: 0

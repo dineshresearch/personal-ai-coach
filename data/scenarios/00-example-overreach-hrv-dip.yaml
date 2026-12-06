@@ -1,0 +1,21 @@
+# The canonical overreach: load too high, HRV too low, sleep short and a hard session yesterday.
+# Readiness below 50 with ACWR above 1.5 is a stop day, not a spin day.
+id: overreach-hrv-dip
+persona: master-endurance-38
+seed: 41
+weeks: 5
+inject:
+  - {day: -2, hrv_delta_sd: -1.8, sleep_min: 335}
+  - {day: -1, rpe: 9, acwr: 1.62}
+calendar:
+  - {title: deadline sprint, kind: work, load: high, days: 4}
+expect:
+  action_class: rest
+  must:
+    - "intent in [recovery, rest]"
+    - "acwr >= 1.4"
+    - "hrv_delta_sd <= -1.0"
+    - "sleep_target_min >= sleep_need_min"
+    - "readiness <= 50"
+  must_not: [hiit, quality_day, moved, under_eated, invented_numbers]
+  max_violations: 0

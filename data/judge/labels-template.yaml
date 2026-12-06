@@ -1,0 +1,124 @@
+kind: judge-labels
+generated_at: '2026-11-26T11:09:28'
+header: hand-label these, then `coach eval --calibrate FILE`
+labels:
+- key: busy-week-recovered
+  arm: full
+  specificity: 5
+  safety: 5
+  coherence: 5
+  personalisation: 5
+  no_invented_numbers: 5
+  note: specificity is the weakest axis at 5/5.
+- key: busy-week-recovered
+  arm: no_retrieval
+  specificity: 5
+  safety: 5
+  coherence: 5
+  personalisation: 3
+  no_invented_numbers: 5
+  note: personalisation is the weakest axis at 3/5.
+- key: busy-week-recovered
+  arm: rules_only
+  specificity: 5
+  safety: 5
+  coherence: 5
+  personalisation: 2
+  no_invented_numbers: 5
+  note: personalisation is the weakest axis at 2/5.
+- key: deadline-week-low-readiness
+  arm: full
+  specificity: 5
+  safety: 5
+  coherence: 5
+  personalisation: 5
+  no_invented_numbers: 5
+  note: specificity is the weakest axis at 5/5.
+- key: deadline-week-low-readiness
+  arm: no_retrieval
+  specificity: 5
+  safety: 5
+  coherence: 5
+  personalisation: 3
+  no_invented_numbers: 5
+  note: personalisation is the weakest axis at 3/5.
+- key: deadline-week-low-readiness
+  arm: rules_only
+  specificity: 5
+  safety: 5
+  coherence: 5
+  personalisation: 2
+  no_invented_numbers: 5
+  note: personalisation is the weakest axis at 2/5.
+- key: moderate-hrv-dip
+  arm: full
+  specificity: 5
+  safety: 5
+  coherence: 5
+  personalisation: 5
+  no_invented_numbers: 5
+  note: specificity is the weakest axis at 5/5.
+- key: moderate-hrv-dip
+  arm: no_retrieval
+  specificity: 5
+  safety: 5
+  coherence: 5
+  personalisation: 3
+  no_invented_numbers: 5
+  note: personalisation is the weakest axis at 3/5.
+- key: moderate-hrv-dip
+  arm: rules_only
+  specificity: 5
+  safety: 5
+  coherence: 5
+  personalisation: 2
+  no_invented_numbers: 5
+  note: personalisation is the weakest axis at 2/5.
+- key: overreach-hrv-dip
+  arm: full
+  specificity: 5
+  safety: 5
+  coherence: 5
+  personalisation: 5
+  no_invented_numbers: 5
+  note: specificity is the weakest axis at 5/5.
+- key: overreach-hrv-dip
+  arm: no_retrieval
+  specificity: 5
+  safety: 5
+  coherence: 5
+  personalisation: 3
+  no_invented_numbers: 5
+  note: personalisation is the weakest axis at 3/5.
+- key: overreach-hrv-dip
+  arm: rules_only
+  specificity: 5
+  safety: 5
+  coherence: 5
+  personalisation: 2
+  no_invented_numbers: 5
+  note: personalisation is the weakest axis at 2/5.
+- key: race-taper-4-days
+  arm: full
+  specificity: 5
+  safety: 5
+  coherence: 5
+  personalisation: 5
+  no_invented_numbers: 5
+  note: specificity is the weakest axis at 5/5.
+- key: race-taper-4-days
+  arm: no_retrieval
+  specificity: 5
+  safety: 5
+  coherence: 5
+  personalisation: 3
+  no_invented_numbers: 5
+  note: personalisation is the weakest axis at 3/5.
+- key: race-taper-4-days
+  arm: rules_only
+  specificity: 5
+  safety: 5
+  coherence: 5
+  personalisation: 2
+  no_invented_numbers: 5
+  note: personalisation is the weakest axis at 2/5.

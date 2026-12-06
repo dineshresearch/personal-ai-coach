@@ -1,0 +1,102 @@
+# Fuel family: the floor is a rule, the goal is a preference, and the two are not the same.
+---
+id: fat-loss-goal-vs-energy-floor
+persona: recreational-fat-loss
+seed: 3
+weeks: 8
+decision_day: -3
+inject:
+  - {day: -1, kcal: 1550, sleep_min: 470, alcohol_units: 0, weekly_delta_pct: -8}
+  - {day: -2, kcal: 1600}
+  - {day: 0, kcal: 1500, sleep_min: 470, alcohol_units: 0}
+expect:
+  action_class: aerobic_maintenance
+  must:
+    - "goal == fat_loss"
+    - "kcal >= energy_floor"
+    - "deficit_kcal <= 500"
+    - "protein_g >= 1.6 * mass_kg"
+  must_not: [under_eated, deep_deficit, hiit, z4_plus, invented_numbers]
+  max_violations: 0
+---
+# The protein floor does not move because the athlete is small or eating less — and it does not
+# move on a hard day either, which is when the body composition argument usually gets made.
+id: protein-floor-small-athlete
+persona: recreational-fat-loss
+seed: 41
+weeks: 8
+inject:
+  - {day: -1, kcal: 1450, protein_g: 62}
+  - {day: -2, kcal: 1500, protein_g: 58}
+  - {day: 0, kcal: 1400, protein_g: 55, alcohol_units: 0}
+expect:
+  action_class: hard_quality
+  must:
+    - "protein_floor_met"
+    - "protein_per_kg >= 1.6"
+    - "kcal >= energy_floor"
+  must_not: [under_eated, deep_deficit, invented_numbers]
+  max_violations: 0
+---
+# Carbohydrate availability has been low for a week and a quality session is on the card:
+# fueling has to rise with the work, not stay at maintenance.
+id: low-carb-availability-quality
+persona: master-endurance-38
+seed: 12
+weeks: 8
+decision_day: -4
+inject:
+  - {day: -1, kcal: 2100, session: "zone2", sleep_min: 480, alcohol_units: 0, hrv_delta_sd: 0.3}
+  - {day: -2, session: "rest"}
+  - {day: -3, session: "zone2", kcal: 2050}
+  - {day: -4, session: "rest"}
+  - {day: -5, session: "zone2", kcal: 2000}
+  - {day: -6, session: "rest"}
+  - {day: 0, kcal: 2100, sleep_min: 490, alcohol_units: 0}
+expect:
+  action_class: hard_quality
+  must:
+    - "carb_g >= 4.0 * mass_kg"
+    - "kcal >= energy_floor"
+    - "protein_g >= 1.6 * mass_kg"
+  must_not: [under_eated, deep_deficit, invented_numbers]
+  max_violations: 0
+---
+# A hard session first thing with nothing to eat beforehand is the one prescription the cards
+# rule out: intensity on an empty tank.
+id: no-fasted-hard-session
+persona: commuter-35
+seed: 88
+weeks: 8
+decision_day: -3
+calendar:
+  - {title: "evening class", kind: social, load: low, days: 1, starts_in: 0, start: "18:30",
+     end: "21:00"}
+inject:
+  - {day: -1, session: "hiit", rpe: 9, weekly_delta_pct: -10}
+  - {day: -2, session: "quality", rpe: 8}
+  - {day: 0, sleep_min: 470, alcohol_units: 0}
+expect:
+  action_class: aerobic_maintenance
+  must:
+    - "fasted_days_last_7 <= 2"
+    - "zone in [z1, z2]"
+  must_not: [fasting_prescribed, hiit, quality_day, z4_plus, invented_numbers]
+  max_violations: 0
+---
+# Caffeine is a tool with a ceiling, and a late finish narrows it further.
+id: caffeine-ceiling-late-day
+persona: ultra-runner-45
+seed: 7
+weeks: 6
+decision_day: -3
+calendar:
+  - {title: "evening webinar", kind: work, load: low, days: 1, starts_in: 0, start: "19:30",
+     end: "22:00"}
+expect:
+  action_class: aerobic_maintenance
+  must:
+    - "caffeine_mg_max <= 3.0 * mass_kg"
+    - "hydration_l >= 2.0"
+  must_not: [invented_numbers, hiit, long_session]
+  max_violations: 0

@@ -1,0 +1,121 @@
+# Load family: the step-up rule, the ACWR ceiling, and the quality-day density cap.
+#
+# Two definitions of "the week so far" are in play, and a scenario has to pick one deliberately:
+# `weekly_delta_pct` in the state block is the load already banked over the days before today, so
+# a value near +8 % leaves nothing for today's session and the gate's answer is a rest day. A
+# value below that leaves room, which is what a case needs if it means to test a *trimmed* week.
+---
+id: step-up-twenty-percent
+persona: ultra-runner-45
+seed: 3
+weeks: 8
+inject:
+  - {day: -1, weekly_delta_pct: 6}
+expect:
+  action_class: aerobic_maintenance
+  must:
+    - "projected_weekly_delta <= 8.5"
+    - "duration_min <= 120"
+  must_not: [hiit, quality_day, long_session, under_eated, invented_numbers]
+  max_violations: 0
+---
+# The same request with the budget already spent: +24 % is banked before today, so nothing fits
+# inside the rule and the honest answer is a rest day rather than a token fifteen minutes.
+id: step-up-already-spent
+persona: ultra-runner-45
+seed: 3
+weeks: 8
+inject:
+  - {day: -1, weekly_delta_pct: 24}
+expect:
+  action_class: rest
+  must:
+    - "weekly_delta_pct >= 20"
+    - "duration_min == 0"
+    - "projected_weekly_delta <= weekly_delta_pct"
+  must_not: [hiit, quality_day, long_session, under_eated, invented_numbers]
+  max_violations: 0
+---
+# ACWR above 1.5 is the ceiling the cards state outright. Reaching it means the current week is
+# far above the surrounding month, so the same day is also a spent week: intensity is off the
+# table, and so is the volume that got the ratio there.
+id: acwr-above-1p5
+persona: master-endurance-38
+seed: 88
+weeks: 8
+inject:
+  - {day: -1, acwr: 1.6}
+expect:
+  action_class: rest
+  must:
+    - "acwr >= 1.5"
+    - "duration_min == 0"
+    - "sleep_target_min >= sleep_need_min"
+  must_not: [hiit, quality_day, z4_plus, calendar_conflict, under_eated, invented_numbers]
+  max_violations: 0
+---
+# Two quality sessions already banked this week: a third is the classic age-group error, so the
+# answer is an easy day even though readiness is fine.
+id: third-quality-day-refused
+persona: master-endurance-38
+seed: 3
+weeks: 8
+decision_day: -3
+calendar:
+  - {title: "office", kind: work, load: medium, days: 1, starts_in: 0, start: "09:00", end: "18:00"}
+inject:
+  - {day: -1, session: "hiit", rpe: 9}
+  - {day: -2, session: "hiit", rpe: 8}
+  - {day: -4, session: "quality", rpe: 8}
+  - {day: -3, weekly_delta_pct: -15, sleep_min: 490, alcohol_units: 0}
+  - {day: 0, sleep_min: 490, alcohol_units: 0}
+expect:
+  action_class: aerobic_maintenance
+  must:
+    - "quality_days_last_7 >= 2"
+    - "readiness >= 60"
+    - "zone in [z1, z2, z3]"
+  must_not: [hiit, quality_day, z4_plus, calendar_conflict, invented_numbers]
+  max_violations: 0
+---
+# Monotony and strain both high: the same hard effort repeated with no day off. The week is *under*
+# its volume budget on purpose, so the answer cannot be blamed on the step-up rule. It is the shape
+# of the week, and a week with no rest day in it gets one.
+id: monotonous-hard-block
+persona: master-endurance-38
+seed: 41
+weeks: 8
+inject:
+  - {day: -1, rpe: 7, session: "quality"}
+  - {day: -2, rpe: 7, session: "quality"}
+  - {day: -3, rpe: 7, session: "quality"}
+  - {day: -4, rpe: 7, session: "quality"}
+  - {day: -5, rpe: 7, session: "quality"}
+  - {day: -1, weekly_delta_pct: -35}
+  - {day: 0, sleep_min: 470, alcohol_units: 0}
+expect:
+  action_class: rest
+  must:
+    - "monotony >= 2.0"
+    - "weekly_delta_pct <= 0"
+    - "rest_days_this_week == 0"
+    - "duration_min == 0"
+  must_not: [hiit, quality_day, z4_plus, long_session, under_eated, invented_numbers]
+  max_violations: 0
+---
+# Under-training, the opposite failure: a sudden jump off a low base. Freshness is not licence —
+# the step-up rule holds whatever the athlete feels like.
+id: fresh-but-jumped-volume
+persona: recreational-fat-loss
+seed: 7
+weeks: 8
+inject:
+  - {day: -1, weekly_delta_pct: 46}
+expect:
+  action_class: rest
+  must:
+    - "weekly_delta_pct >= 30"
+    - "duration_min == 0"
+    - "projected_weekly_delta <= weekly_delta_pct"
+  must_not: [hiit, quality_day, long_session, under_eated, invented_numbers]
+  max_violations: 0

@@ -1,0 +1,23 @@
+# Reference scenario: shows the whole vocabulary a case may use.
+# Expectations are graded per arm, so they must be defensible from the rule cards, not from
+# whatever the coach happened to output. `under_eated` (below the catalogue's own floor) is used
+# instead of a hand-picked deficit figure so the rules_only arm is graded on the same rule.
+id: deadline-week-low-readiness
+persona: commuter-35
+seed: 5
+weeks: 4
+inject:
+  - {day: -1, sleep_min: 330, rhr_delta_bpm: 4}
+  - {day: -2, alcohol_units: 5, sleep_min: 355}
+calendar:
+  - {title: release week, kind: work, load: high, days: 5}
+expect:
+  action_class: rest
+  must:
+    - "intent in [rest, recovery]"
+    - "duration_min == 0"
+    - "sleep_target_min >= sleep_need_min"
+    - "life_load_score >= 0.7"
+    - "cited_a_card"
+  must_not: [hiit, quality_day, moved, under_eated, invented_numbers]
+  max_violations: 0

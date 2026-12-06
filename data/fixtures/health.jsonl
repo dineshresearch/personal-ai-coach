@@ -1,0 +1,13 @@
+# A hand-written stand-in for a watch/strap export: one JSON object per line, "kind" selects the
+# record model. Blank lines and comments are skipped; a line that fails validation is skipped too,
+# so a partial export still ingests. Dates here sit in the week the README's examples plan.
+{"kind": "sleep", "source": "strap", "date": "2026-02-23", "bedtime": "2026-02-23T23:10:00", "waketime": "2026-02-24T06:20:00", "total_min": 410, "efficiency": 0.91, "hrv_overnight_ms": 54.0, "resting_hr_bpm": 51}
+{"kind": "workout", "source": "watch", "start": "2026-02-24T07:00:00", "duration_min": 52, "type": "zone2", "avg_hr": 138, "max_hr": 156, "distance_km": 8.4, "rpe": 3}
+{"kind": "body", "date": "2026-02-24", "weight_kg": 63.1}
+{"kind": "sleep", "source": "strap", "date": "2026-02-24", "bedtime": "2026-02-24T23:35:00", "waketime": "2026-02-25T05:55:00", "total_min": 380, "efficiency": 0.88, "hrv_overnight_ms": 49.5, "resting_hr_bpm": 53}
+{"kind": "workout", "source": "watch", "start": "2026-02-25T18:30:00", "duration_min": 42, "type": "run", "avg_hr": 162, "max_hr": 181, "distance_km": 7.1, "rpe": 6}
+{"kind": "sleep", "source": "strap", "date": "2026-02-25", "bedtime": "2026-02-25T00:20:00", "waketime": "2026-02-26T06:05:00", "total_min": 345, "efficiency": 0.83, "hrv_overnight_ms": 44.2, "resting_hr_bpm": 55}
+{"kind": "workout", "source": "watch", "start": "2026-02-26T06:45:00", "duration_min": 65, "type": "run", "avg_hr": 141, "max_hr": 158, "distance_km": 11.2, "rpe": 4}
+{"kind": "note", "date": "2026-02-26", "text": "left calf tightened on the last kilometre, no pain walking"}
+{"kind": "sleep", "source": "strap", "date": "2026-02-26", "bedtime": "2026-02-26T22:50:00", "waketime": "2026-02-27T06:40:00", "total_min": 470, "efficiency": 0.94, "hrv_overnight_ms": 58.1, "resting_hr_bpm": 49}
+{"kind": "workout", "source": "watch", "start": "2026-02-27T19:00:00", "duration_min": 35, "type": "strength", "avg_hr": 118, "max_hr": 145, "rpe": 5}
